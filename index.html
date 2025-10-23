@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta Digital - Coach Fitness</title>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #1c1c1c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .tarjeta {
+      background: linear-gradient(135deg, #000000, #6a0dad);
+      border-radius: 25px;
+      width: 400px;
+      max-width: 95%;
+      padding: 30px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+      min-height: 700px;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+
+    /* Efecto general al pasar el mouse */
+    .tarjeta::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0) 50%, rgba(255,255,255,0.2));
+      transform: rotate(45deg) translateX(-100%);
+      transition: transform 0.7s ease;
+      pointer-events: none;
+    }
+
+    .tarjeta:hover::before {
+      transform: rotate(45deg) translateX(100%);
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    .tarjeta img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 15px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .tarjeta h2 {
+      margin: 10px 0 5px;
+      font-size: 26px;
+      font-weight: 700;
+      z-index: 1;
+      position: relative;
+    }
+
+    .tarjeta p.especialidad {
+      margin: 0 0 25px;
+      font-size: 16px;
+      color: #ffe;
+      z-index: 1;
+      position: relative;
+    }
+
+    /* Servicios profesionales */
+    .servicios {
+      text-align: left;
+      margin-bottom: 25px;
+      z-index: 1;
+      position: relative;
+      background: rgba(255, 255, 255, 0.05); /* fondo semitransparente */
+      border-radius: 15px;
+      padding: 15px 20px;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.3); /* sombra interna */
+    }
+
+    .servicios h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+      padding-bottom: 8px;
+    }
+
+    .servicios ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .servicios li {
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 35px;
+      font-size: 16px;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+      border-radius: 10px;
+      padding: 10px 15px 10px 35px;
+    }
+
+    .servicios li::before {
+      content: "💪";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+    }
+
+    /* Botones de redes */
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .redes a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      transition: all 0.3s ease;
+      animation: parpadeo 2s infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .redes a:hover {
+      transform: scale(1.2);
+      background: rgba(255,255,255,0.3);
+    }
+
+    @keyframes parpadeo {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0.6; }
+    }
+
+    /* Responsive */
+    @media (max-width: 420px) {
+      .tarjeta {
+        width: 100%;
+        padding: 20px;
+        min-height: auto;
+      }
+      .tarjeta h2 {
+        font-size: 22px;
+      }
+      .tarjeta p.especialidad {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tarjeta">
+    <img src="https://media.istockphoto.com/id/876704262/es/foto/sonriendo-instructor-de-fitness-femenino-con-pulgar-de-mostrar-portapapeles-hasta-en-el-gimnasio.jpg?s=612x612&w=0&k=20&c=03s_1WceAnvtU8AOLdSUjXLRZ-6UeMBYbY-sRZUDoOU=" alt="Coach Foto">
+    <h2>Karla Jimenez</h2>
+    <p class="especialidad">Coach Personal & Fitness</p>
+
+    <div class="servicios">
+      <h3>Servicios</h3>
+      <ul>
+        <li>Entrenamiento personal</li>
+        <li>Planes de nutrición</li>
+        <li>Clases grupales</li>
+        <li>Seguimiento online</li>
+      </ul>
+    </div>
+
+    <div class="redes">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+
+</body>
+</html>
